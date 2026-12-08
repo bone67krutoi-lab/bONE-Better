@@ -1,0 +1,170 @@
+id;name;tier;pack;player_allowed;team_allowed
+jonkoping-2013;DreamHack Winter Major 2013;2;;True;True
+katowice-2014;EMS One Katowice Major 2014;2;;True;True
+cologne-2014;ESL One Cologne Major 2014;2;;True;True
+jonkoping-2014;DreamHack Winter Major 2014;2;;True;True
+katowice-2015;ESL One Katowice Major 2015;2;;True;True
+cologne-2015;ESL One Cologne Major 2015;2;;True;True
+cluj-napoca-2015;DreamHack Open Cluj-Napoca Major 2015;2;;True;True
+columbus-2016;MLG Columbus Major 2016;2;;True;True
+cologne-2016;ESL One Cologne Major 2016;2;;True;True
+atlanta-2017;ELEAGUE Atlanta Major 2017;2;;True;True
+krakow-2017;PGL Krakow Major 2017;2;;True;True
+boston-2018;ELEAGUE Boston Major 2018;2;;True;True
+london-2018;FACEIT London Major 2018;2;;True;True
+katowice-2019;IEM Katowice Major 2019;2;;True;True
+berlin-2019;StarLadder Berlin Major 2019;2;;True;True
+stockholm-2021;PGL Stockholm Major 2021;2;;True;True
+antwerp-2022;PGL Antwerp Major 2022;2;;True;True
+rio-2022;IEM Rio Major 2022;2;;True;True
+paris-2023;BLAST.tv Paris Major 2023;2;;True;True
+copenhagen-2024;PGL Copenhagen Major 2024;2;;True;True
+shanghai-2024;Perfect World Shanghai Major 2024;2;;True;True
+austin-2025;BLAST.tv Austin Major 2025;2;;True;True
+budapest-2025;StarLadder Budapest Major 2025;2;;True;True
+dh-summer-2013;DreamHack Summer 2013;0;dreamhackopensummer;True;True
+copenhagen-games-2014;Copenhagen Games 2014;0;copenhagengames;True;True
+dh-summer-2014;DreamHack Summer 2014;0;dreamhackopensummer;True;True
+starseries-x-2014;SLTV StarSeries X Finals 2014;0;starladderseries;True;True
+eswc-2014;ESWC 2014;0;eswc;True;True
+epl-1-2015;ESL ESEA Pro League Season 1 Finals;0;;True;True
+epl-2-2015;ESL ESEA Pro League Season 2 Finals;0;;True;True
+iem-katowice-2016;IEM Katowice 2016;0;;True;True
+dh-masters-malmo-2016;DreamHack Masters Malmo 2016;0;dreamhackmasters;True;True
+esl-new-york-2016;ESL One New York 2016;0;eslonenewyork;True;True
+iem-oakland-2016;IEM Oakland 2016;0;iemokland;True;True
+ecs-2-2016;ECS Season 2 Finals;0;ecs;True;True
+iem-katowice-2017;IEM Katowice 2017;0;;True;True
+iem-sydney-2017;IEM Sydney 2017;0;iemsydney;True;True
+epl-5-2017;ESL Pro League Season 5 Finals;0;;True;True
+ecs-3-2017;ECS Season 3 Finals;0;ecs;True;True
+esl-cologne-2017;ESL One Cologne 2017;0;;True;True
+dh-masters-malmo-2017;DreamHack Masters Malmo 2017;0;dreamhackmasters;True;True
+esl-new-york-2017;ESL One New York 2017;0;eslonenewyork;True;True
+epicenter-2017;EPICENTER 2017;0;epicenter;True;True
+iem-oakland-2017;IEM Oakland 2017;0;iemokland;True;True
+blast-copenhagen-2017;BLAST Pro Series Copenhagen 2017;0;blastproseries;True;True
+epl-6-2017;ESL Pro League Season 6 Finals;0;;True;True
+iem-katowice-2018;IEM Katowice 2018;0;;True;True
+dh-masters-marseille-2018;DreamHack Masters Marseille 2018;0;dreamhackmasters;True;True
+epl-7-2018;ESL Pro League Season 7 Finals;0;;True;True
+starseries-5-2018;StarSeries i-League Season 5;0;starladderseries;True;True
+ecs-5-2018;ECS Season 5 Finals;0;ecs;True;True
+esl-cologne-2018;ESL One Cologne 2018;0;;True;True
+eleague-premier-2018;ELEAGUE CS GO Premier 2018;0;ELEAGUE;True;True
+blast-istanbul-2018;BLAST Pro Series Istanbul 2018;0;blastproseries;True;True
+blast-copenhagen-2018;BLAST Pro Series Copenhagen 2018;0;blastproseries;True;True
+iem-chicago-2018;IEM Chicago 2018;0;iemchicago;True;True
+ecs-6-2018;ECS Season 6 Finals;0;ecs;True;True
+epl-8-2018;ESL Pro League Season 8 Finals;0;;True;True
+blast-lisbon-2018;BLAST Pro Series Lisbon 2018;0;blastproseries;True;True
+blast-sao-paulo-2019;BLAST Pro Series Sao Paulo 2019;0;blastproseries;True;True
+starseries-7-2019;StarSeries i-League Season 7;0;starladderseries;True;True
+iem-sydney-2019;IEM Sydney 2019;0;iemsydney;True;True
+dh-masters-dallas-2019;DreamHack Masters Dallas 2019;0;dreamhackmasters;True;True
+ecs-7-2019;ECS Season 7 Finals;0;ecs;True;True
+epl-9-2019;ESL Pro League Season 9 Finals;0;;True;True
+esl-cologne-2019;ESL One Cologne 2019;0;;True;True
+blast-los-angeles-2019;BLAST Pro Series Los Angeles 2019;0;blastproseries;True;True
+iem-chicago-2019;IEM Chicago 2019;0;iemchicago;True;True
+blast-moscow-2019;BLAST Pro Series Moscow 2019;0;blastproseries;True;True
+dh-masters-malmo-2019;DreamHack Masters Malmo 2019;0;dreamhackmasters;True;True
+iem-beijing-2019;IEM Beijing 2019;0;;True;True
+ecs-8-2019;ECS Season 8 Finals;0;ecs;True;True
+epl-10-2019;ESL Pro League Season 10 Finals;0;;True;True
+blast-global-2019;BLAST Pro Series Global Final 2019;0;blastproseries;True;True
+epicenter-2019;EPICENTER 2019;0;epicenter;True;True
+iem-katowice-2020;IEM Katowice 2020;0;;True;True
+epl-11-europe-2020;ESL Pro League Season 11 Europe;0;;True;True
+dh-masters-spring-na-2020;DreamHack Masters Spring 2020 North America;0;dreamhackmasters;True;True
+epl-12-na-2020;ESL Pro League Season 12 North America;0;;True;True
+epl-12-europe-2020;ESL Pro League Season 12 Europe;0;;True;True
+iem-beijing-europe-2020;IEM Beijing Haidian 2020 Europe;0;;True;True
+dh-masters-winter-2020;DreamHack Masters Winter 2020 Europe;0;dreamhackmasters;True;True
+flashpoint-2-2020;Flashpoint 2;0;flashpoint;True;True
+blast-fall-2020;BLAST Premier Fall 2020 Finals;0;blastpremierfall;True;True
+iem-global-2020;IEM Global Challenge 2020;0;iemglobalchallenge;True;True
+blast-global-2020;BLAST Premier Global Final 2020;0;blastpremierworldfinal;True;True
+cs-summit-7-2021;cs_summit 7;0;cssummit;True;True
+iem-katowice-2021;IEM Katowice 2021;0;;True;True
+dh-masters-spring-2021;DreamHack Masters Spring 2021;0;dreamhackmasters;True;True
+iem-summer-2021;IEM Summer 2021;0;iemsummer;True;True
+blast-spring-2021;BLAST Premier Spring Final 2021;0;blastpremierspring;True;True
+iem-cologne-2021;IEM Cologne 2021;0;;True;True
+epl-14-2021;ESL Pro League Season 14;0;;True;True
+blast-fall-2021;BLAST Premier Fall Final 2021;0;blastpremierfall;True;True
+iem-winter-2021;IEM Winter 2021;0;iemwinter;True;True
+blast-world-2021;BLAST Premier World Final 2021;0;blastpremierworldfinal;True;True
+iem-katowice-2022;IEM Katowice 2022;0;;True;True
+epl-15-2022;ESL Pro League Season 15;0;;True;True
+iem-dallas-2022;IEM Dallas 2022;0;;True;True
+blast-spring-2022;BLAST Premier Spring Final 2022;0;blastpremierspring;True;True
+iem-cologne-2022;IEM Cologne 2022;0;;True;True
+epl-16-2022;ESL Pro League Season 16;0;;True;True
+blast-fall-2022;BLAST Premier Fall Final 2022;0;blastpremierfall;True;True
+blast-world-2022;BLAST Premier World Final 2022;0;blastpremierworldfinal;True;True
+iem-katowice-2023;IEM Katowice 2023;0;;True;True
+epl-17-2023;ESL Pro League Season 17;0;;True;True
+iem-rio-2023;IEM Rio 2023;0;;True;True
+iem-dallas-2023;IEM Dallas 2023;0;;True;True
+blast-spring-2023;BLAST Premier Spring Final 2023;0;blastpremierspring;True;True
+iem-cologne-2023;IEM Cologne 2023;0;;True;True
+gamers8-2023;Gamers8 2023;0;gamers8;True;True
+epl-18-2023;ESL Pro League Season 18;0;;True;True
+iem-sydney-2023;IEM Sydney 2023;0;iemsydney;True;True
+blast-fall-2023;BLAST Premier Fall Final 2023;0;blastpremierfall;True;True
+blast-world-2023;BLAST Premier World Final 2023;0;blastpremierworldfinal;True;True
+iem-katowice-2024;IEM Katowice 2024;0;;True;True
+iem-chengdu-2024;IEM Chengdu 2024;0;iemchengdu;True;True
+epl-19-2024;ESL Pro League Season 19;0;;True;True
+betboom-belgrade-1-2024;BetBoom Dacha Belgrade 2024;0;betboomdacha;True;True
+iem-dallas-2024;IEM Dallas 2024;0;;True;True
+blast-spring-2024;BLAST Premier Spring Final 2024;0;blastpremierspring;True;True
+ewc-2024;Esports World Cup 2024;0;;True;True
+iem-cologne-2024;IEM Cologne 2024;0;;True;True
+betboom-belgrade-2-2024;BetBoom Dacha Belgrade Season 2 2024;0;betboomdacha;True;True
+epl-20-2024;ESL Pro League Season 20;0;;True;True
+blast-fall-2024;BLAST Premier Fall Final 2024;0;blastpremierfall;True;True
+iem-rio-2024;IEM Rio 2024;0;;True;True
+blast-world-2024;BLAST Premier World Final 2024;0;blastpremierworldfinal;True;True
+blast-bounty-1-2025;BLAST Bounty 2025 Season 1 Finals;0;;True;True
+iem-katowice-2025;IEM Katowice 2025;0;;True;True
+pgl-cluj-2025;PGL Cluj-Napoca 2025;0;;True;True
+epl-21-2025;ESL Pro League Season 21;0;;True;True
+blast-open-lisbon-2025;BLAST Open Lisbon 2025;0;;True;True
+pgl-bucharest-2025;PGL Bucharest 2025;0;;True;True
+iem-melbourne-2025;IEM Melbourne 2025;0;iemmelbourne;True;True
+blast-rivals-1-2025;BLAST Rivals 2025 Season 1;0;;True;True
+pgl-astana-2025;PGL Astana 2025;0;;True;True
+iem-dallas-2025;IEM Dallas 2025;0;;True;True
+fissure-1-2025;FISSURE Playground 1;0;;True;True
+iem-cologne-2025;IEM Cologne 2025;0;;True;True
+blast-bounty-2-2025;BLAST Bounty 2025 Season 2 Finals;0;;True;True
+ewc-2025;Esports World Cup 2025;0;;True;True
+blast-open-london-2025;BLAST Open London 2025 Finals;0;;True;True
+fissure-2-2025;FISSURE Playground 2;0;;True;True
+epl-22-2025;ESL Pro League Season 22;0;;True;True
+cac-2025;CS Asia Championships 2025;0;csasiachampionship;True;True
+thunderpick-2025;Thunderpick World Championship 2025;0;;True;True
+pgl-masters-bucharest-2025;PGL Masters Bucharest 2025;0;;True;True
+iem-chengdu-2025;IEM Chengdu 2025;0;iemchengdu;True;True
+blast-rivals-2-2025;BLAST Rivals 2025 Season 2;0;;True;True
+dh-winter-2017;DreamHack Open Winter 2017;1;dreamhackopensummer;True;True
+cac-2018;CS GO Asia Championships 2018;1;csasiachampionship;True;True
+cs-summit-4-2019;cs_summit 4;1;cssummit;True;True
+road-rio-europe-2020;ESL One Road to Rio Europe;1;;False;False
+epic-league-cis-2021;EPIC League CIS 2021;1;;False;False
+sl-cis-rmr-2021;StarLadder CIS RMR 2021;1;;False;False
+iem-fall-cis-2021;IEM Fall 2021 CIS;1;;False;False
+iem-fall-europe-2021;IEM Fall 2021 Europe;1;;False;False
+v4-2021;V4 Future Sports Festival 2021;1;v4futuresportsfinal;True;True
+funspark-2021;Funspark ULTI 2021 Finals;1;funspark;True;True
+elisa-espoo-2023;Elisa Masters Espoo 2023;1;elisa-espoo;True;True
+betboom-2023;BetBoom Dacha 2023;1;betboomdacha;True;True
+esl-challenger-atlanta-2023;ESL Challenger Atlanta 2023;1;;False;True
+starseries-fall-2025;StarLadder StarSeries Fall 2025;1;starladderseries;True;True
+season-1;Intel Grand Slam Season 1;0;;True;True
+season-2;Intel Grand Slam Season 2;0;;True;True
+season-3;Intel Grand Slam Season 3;0;;True;True
+season-4;Intel Grand Slam Season 4;0;;True;True
+season-5;ESL Grand Slam Season 5;0;;True;True

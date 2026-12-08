@@ -1,0 +1,132 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>IamgriBetter</AssemblyName>
+    <GenerateAssemblyInfo>True</GenerateAssemblyInfo>
+    <Version>2.0.0</Version>
+    <Description>Grand Slam, Third Place, Update Features and Classic Odds</Description>
+    <TargetFramework>net6.0</TargetFramework>
+    <GameDir Condition="'$(GameDir)' == ''">C:/mellstroy/steamapps/common/Esports Manager 2026</GameDir>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(TesterBuild)' == 'true'">
+    <DefineConstants>$(DefineConstants);TESTER_BUILD</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(VrsDailyFeedUrl)' != ''">
+    <AssemblyMetadata Include="VrsDailyFeedUrl" Value="$(VrsDailyFeedUrl)" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TesterBuild)' == 'true'">
+    <EmbeddedResource Include="Resources/tester-key-hashes.txt" LogicalName="better.tester.keys" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="SimMod"><HintPath>$(GameDir)/BepInEx/interop/SimMod.dll</HintPath></Reference>
+    <Reference Include="UnityEngine.AudioModule"><HintPath>$(GameDir)/BepInEx/interop/UnityEngine.AudioModule.dll</HintPath></Reference>
+    <EmbeddedResource Include="Resources/koll/voice.zip" LogicalName="Koll.voice.zip" />
+    <EmbeddedResource Include="Resources/koll/avatar.jpg" LogicalName="Koll.avatar.jpg" />
+    <Reference Include="DOTween">
+      <HintPath>$(GameDir)/BepInEx/interop/DOTween.dll</HintPath>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(GameDir)/BepInEx/core\0Harmony.dll</HintPath>
+    </Reference>
+    <Reference Include="BepInEx.Core">
+      <HintPath>$(GameDir)/BepInEx/core\BepInEx.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="BepInEx.Unity.IL2CPP">
+      <HintPath>$(GameDir)/BepInEx/core\BepInEx.Unity.IL2CPP.dll</HintPath>
+    </Reference>
+    <Reference Include="Il2CppInterop.Runtime">
+      <HintPath>$(GameDir)/BepInEx/core\Il2CppInterop.Runtime.dll</HintPath>
+    </Reference>
+    <Reference Include="EsportsManager">
+      <HintPath>$(GameDir)/BepInEx/interop\EsportsManager.dll</HintPath>
+    </Reference>
+    <Reference Include="Il2Cppmscorlib">
+      <HintPath>$(GameDir)/BepInEx/interop\Il2Cppmscorlib.dll</HintPath>
+    </Reference>
+    <Reference Include="Il2CppSystem.Core">
+      <HintPath>$(GameDir)/BepInEx/interop\Il2CppSystem.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(GameDir)/BepInEx/interop\UnityEngine.CoreModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.UI">
+      <HintPath>$(GameDir)/BepInEx/interop\UnityEngine.UI.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.UIModule">
+      <HintPath>$(GameDir)/BepInEx/interop\UnityEngine.UIModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.IMGUIModule">
+      <HintPath>$(GameDir)/BepInEx/interop\UnityEngine.IMGUIModule.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.TextMeshPro">
+      <HintPath>$(GameDir)/BepInEx/interop\Unity.TextMeshPro.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="MessagePack">
+      <HintPath>$(GameDir)/BepInEx/interop\MessagePack.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\eligible_slots.csv" LogicalName="IamgriBetter.eligible_slots.csv" />
+    <EmbeddedResource Include="Resources/organizers/*.png" LogicalName="organizers.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Resources/faceit-maps/*.png" LogicalName="faceit.maps.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Resources/faceit-badges/*.rgba" LogicalName="faceit.badges.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Resources/faceit-badges/*.png" LogicalName="faceit.badges.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Resources/faceit-fonts/*" LogicalName="faceit.fonts.%(Filename)%(Extension)" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\historical_majors.csv" LogicalName="IamgriBetter.historical_majors.csv" />
+    <EmbeddedResource Include="Resources\historical_identities.csv" LogicalName="IamgriBetter.historical_identities.csv" />
+    <EmbeddedResource Include="Resources\historical_team_stints.csv" LogicalName="IamgriBetter.historical_team_stints.csv" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\historical_tier1.csv" LogicalName="IamgriBetter.historical_tier1.csv" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\historical_notable.csv" LogicalName="IamgriBetter.historical_notable.csv" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\historical_grandslams.csv" LogicalName="IamgriBetter.historical_grandslams.csv" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\database_squads.csv" LogicalName="IamgriBetter.database_squads.csv" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\historical_top20.csv" LogicalName="IamgriBetter.historical_top20.csv" />
+    <EmbeddedResource Include="Resources\calendar-defaults.zip" LogicalName="IamgriBetter.calendar-defaults.zip" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Resources/role_awards.csv" LogicalName="IamgriBetter.role_awards.csv" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Resources/role-award.png" LogicalName="role-award.png" />
+    <Reference Include="UnityEngine.ImageConversionModule">
+      <HintPath>$(GameDir)/BepInEx/interop/UnityEngine.ImageConversionModule.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Resources/coach_trophies.csv" LogicalName="IamgriBetter.coach_trophies.csv" />
+  </ItemGroup>
+  <ItemGroup>
+  </ItemGroup>
+  <ItemGroup>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Resources/singapore-mvp.png" LogicalName="singapore-mvp.png" />
+    <EmbeddedResource Include="Resources/singapore-cup.png" LogicalName="singapore-cup.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Il2CppSystem">
+      <HintPath>$(GameDir)/BepInEx/interop/Il2CppSystem.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+<ItemGroup><EmbeddedResource Include="Resources/historical_autographs.tsv" LogicalName="IamgriBetter.historical_autographs.tsv" /></ItemGroup><ItemGroup><EmbeddedResource Include="Resources/faceit-brand.png" LogicalName="faceit.brand.png" /></ItemGroup><ItemGroup><EmbeddedResource Include="Resources/faceit-elo-20261201.csv" LogicalName="faceit.elo.csv" /></ItemGroup><ItemGroup><EmbeddedResource Include="Resources/inventory-shop/*.png;Resources/inventory-shop/*.json" LogicalName="inventory.shop.%(Filename)%(Extension)" /></ItemGroup></Project>
+
+
+
+
+

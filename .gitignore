@@ -1,0 +1,13 @@
+**/bin/
+**/obj/
+out/
+output/
+payload/
+tools/
+.vs/
+*.user
+*.suo
+*.log
+*.bak
+installer/payload-files.iss
+src/Resources/tester-key-hashes.txt
