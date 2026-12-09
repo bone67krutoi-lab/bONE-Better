@@ -3,6 +3,7 @@ using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
+using System.Reflection;
 using System.Threading;
 using BepInEx.Configuration;
 using BepInEx.Unity.IL2CPP;
@@ -32,15 +33,33 @@ internal static class BatchDayPace
     internal static bool Running => Volatile.Read(ref activeLoop) != IntPtr.Zero;
     internal static bool Transitioning => Advancing || closeRequested || Time.frameCount <= presentationClosedFrame + 1;
 
+    private static PropertyInfo loopCurrent;
+    private static PropertyInfo singleDayCurrent;
+
+    // IL2CPP preserves the coroutine name but regenerates the numeric suffix when the game changes.
+    private static Type FindIterator(string method, out PropertyInfo current)
+    {
+        string prefix = "_" + method + "_d__";
+        var type = typeof(CalendarController).GetNestedTypes(BindingFlags.Public | BindingFlags.NonPublic)
+            .SingleOrDefault(t => t.Name.StartsWith(prefix, StringComparison.Ordinal) &&
+                                  int.TryParse(t.Name.Substring(prefix.Length), out _))
+            ?? throw new MissingMemberException(typeof(CalendarController).FullName, prefix + "*");
+        current = AccessTools.Property(type, "__2__current");
+        if (current?.PropertyType != typeof(Il2CppSystem.Object) || !current.CanRead || !current.CanWrite)
+            throw new MissingMemberException(type.FullName, "__2__current");
+        return type;
+    }
+
     internal static void Attach(EmSkinUi ui, Harmony harmony)
     {
         if (IL2CPPChainloader.Instance.Plugins.ContainsKey("local.em2026.perfboost")) return;
         logDayTimings ??= BetterPlugin.Instance.Config.Bind("Performance", "LogDayTimings", false, "Log detailed per-day CalendarController timings.");
-        var moveNext = AccessTools.Method(typeof(CalendarController._NextDayLoop_d__54), "MoveNext");
+        var loop = FindIterator(nameof(CalendarController.NextDayLoop), out loopCurrent);
+        var singleDay = FindIterator(nameof(CalendarController.NextDay), out singleDayCurrent);
+        var moveNext = AccessTools.Method(loop, "MoveNext");
         harmony.Patch(moveNext, prefix: new HarmonyMethod(typeof(BatchDayPace), nameof(StartLoop)),
             postfix: new HarmonyMethod(typeof(BatchDayPace), nameof(ShortenPause)),
             finalizer: new HarmonyMethod(typeof(BatchDayPace), nameof(EndOnError)));
-        var singleDay = typeof(CalendarController._NextDay_d__53);
         harmony.Patch(AccessTools.Method(singleDay, "MoveNext"),
             prefix: new HarmonyMethod(typeof(BatchDayPace), nameof(StartSingleDay)),
             postfix: new HarmonyMethod(typeof(BatchDayPace), nameof(ShortenSinglePause)),
@@ -69,7 +88,7 @@ internal static class BatchDayPace
             if (m != null) harmony.Patch(m, prefix: new HarmonyMethod(typeof(BatchDayPace), nameof(AllowFontRefresh)));
         }
         foreach (var name in new[] { "System_IDisposable_Dispose", "__m__Finally1" })
-            harmony.Patch(AccessTools.Method(typeof(CalendarController._NextDayLoop_d__54), name),
+            harmony.Patch(AccessTools.Method(loop, name),
                 finalizer: new HarmonyMethod(typeof(BatchDayPace), nameof(ClearLoop)));
         AttachDayProfiler(ui, harmony);
     }
@@ -230,23 +249,23 @@ internal static class BatchDayPace
     // regular ticks after the progress popup finishes, including on cancellation.
     private static bool AllowFontRefresh() => !Advancing;
 
-    private static void ClearLoop(CalendarController._NextDayLoop_d__54 __instance) =>
+    private static void ClearLoop(Il2CppSystem.Object __instance) =>
         Interlocked.CompareExchange(ref activeLoop, IntPtr.Zero, __instance.Pointer);
 
-    private static void StartSingleDay(CalendarController._NextDay_d__53 __instance)
+    private static void StartSingleDay(Il2CppSystem.Object __instance)
     {
         Volatile.Write(ref activeSingleDay, __instance.Pointer);
     }
 
-    private static void ClearSingleDay(CalendarController._NextDay_d__53 __instance) =>
+    private static void ClearSingleDay(Il2CppSystem.Object __instance) =>
         Interlocked.CompareExchange(ref activeSingleDay, IntPtr.Zero, __instance.Pointer);
 
-    private static void EndSingleOnError(CalendarController._NextDay_d__53 __instance, Exception __exception)
+    private static void EndSingleOnError(Il2CppSystem.Object __instance, Exception __exception)
     {
         if (__exception != null) ClearSingleDay(__instance);
     }
 
-    private static void ShortenSinglePause(CalendarController._NextDay_d__53 __instance, bool __result)
+    private static void ShortenSinglePause(Il2CppSystem.Object __instance, bool __result)
     {
         if (logDayTimings?.Value == true) dayFrames++;
         if (!__result)
@@ -254,16 +273,16 @@ internal static class BatchDayPace
             ClearSingleDay(__instance);
             FinishPresentation();
         }
-        else if (Volatile.Read(ref activeSingleDay) == __instance.Pointer && IsFixedPause(__instance.__2__current, 0.04f))
-            __instance.__2__current = null;
+        else if (Volatile.Read(ref activeSingleDay) == __instance.Pointer && IsFixedPause((Il2CppSystem.Object)singleDayCurrent.GetValue(__instance), 0.04f))
+            singleDayCurrent.SetValue(__instance, null);
     }
 
-    private static void StartLoop(CalendarController._NextDayLoop_d__54 __instance)
+    private static void StartLoop(Il2CppSystem.Object __instance)
     {
         Volatile.Write(ref activeLoop, __instance.Pointer);
     }
 
-    private static void EndOnError(CalendarController._NextDayLoop_d__54 __instance, Exception __exception)
+    private static void EndOnError(Il2CppSystem.Object __instance, Exception __exception)
     {
         if (__exception != null) ClearLoop(__instance);
     }
@@ -312,7 +331,7 @@ internal static class BatchDayPace
         popup.gameObject.SetActive(false);
     }
 
-    private static void ShortenPause(CalendarController._NextDayLoop_d__54 __instance, bool __result)
+    private static void ShortenPause(Il2CppSystem.Object __instance, bool __result)
     {
         if (logDayTimings?.Value == true) dayFrames++;
         if (!__result)
@@ -324,8 +343,8 @@ internal static class BatchDayPace
         if (Volatile.Read(ref activeLoop) != __instance.Pointer) return;
         // A null yield still gives Unity a frame for input and painting the progress screen.
         // Keep every game coroutine and asynchronous wait in the original order.
-        if (IsFixedPause(__instance.__2__current, 0.001f))
-            __instance.__2__current = null;
+        if (IsFixedPause((Il2CppSystem.Object)loopCurrent.GetValue(__instance), 0.001f))
+            loopCurrent.SetValue(__instance, null);
     }
 
     private static bool IsFixedPause(Il2CppSystem.Object yielded, float minSeconds) =>
