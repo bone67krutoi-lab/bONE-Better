@@ -28,7 +28,7 @@ public abstract class Module
     public virtual bool Unload() => true;
 }
 
-[BepInPlugin("local.iamgri.better", "bONE Better", "2.0.0")]
+[BepInPlugin("local.iamgri.better", "bONE Better", "2.0.1")]
 [BepInDependency("com.gri.emskin", BepInDependency.DependencyFlags.HardDependency)]
 [BepInDependency("com.iamgri.thirdplace", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency("com.iamgri.classicodds", BepInDependency.DependencyFlags.SoftDependency)]

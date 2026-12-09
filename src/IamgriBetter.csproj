@@ -2,7 +2,7 @@
   <PropertyGroup>
     <AssemblyName>IamgriBetter</AssemblyName>
     <GenerateAssemblyInfo>True</GenerateAssemblyInfo>
-    <Version>2.0.0</Version>
+    <Version>2.0.1</Version>
     <Description>Grand Slam, Third Place, Update Features and Classic Odds</Description>
     <TargetFramework>net6.0</TargetFramework>
     <GameDir Condition="'$(GameDir)' == ''">C:/mellstroy/steamapps/common/Esports Manager 2026</GameDir>
