@@ -15,6 +15,7 @@ internal static class CareerClicks
 {
     private static EmSkinUi ui;
     private static readonly Dictionary<IntPtr, Button> bound = new();
+    private static Button inboxConfirm, inboxCancel;
     private static int nextPrune=512;
     private static readonly Queue<(Button Button, Action Action)> pending = new();
 
@@ -22,6 +23,7 @@ internal static class CareerClicks
     {
         ui = bridge;
         bound.Clear();
+        inboxConfirm = inboxCancel = null;
         pending.Clear();
         nextPrune = 512;
         var hook = new HarmonyMethod(typeof(CareerClicks), nameof(SkinClick));
@@ -83,8 +85,19 @@ internal static class CareerClicks
         foreach (var button in roots[1].GetComponentsInChildren<Button>(true)) Bind(button);
     }
 
-    private static bool SkinClick(Button __0) => __0 == null || !bound.TryGetValue(__0.Pointer, out var button)
+    private static bool Unbound(Button __0) => __0 == null || !bound.TryGetValue(__0.Pointer, out var button)
         || button == null || button.GetInstanceID() != __0.GetInstanceID();
+
+    private static bool SkinClick(Button __0)
+    {
+        if (Unbound(__0)) return true;
+        // An embedded offer opens a native modal. Unity suppresses onClick on the
+        // inbox behind it, but EMSkin still routes its own two visible editor buttons.
+        if ((__0 != inboxConfirm && __0 != inboxCancel) || !__0.interactable || __0.IsInteractable())
+            return false;
+        return ui.Static("InboxPage", "_editing") is true && ui.Static("OfferPopups", "Embedding") is true
+            && InboxAction(__0 == inboxConfirm ? "Confirm" : "Cancel") != null;
+    }
 
     private static void NewTabs(object __result) => Tabs(__result);
 
@@ -132,6 +145,7 @@ internal static class CareerClicks
         if (entry == null || EmSkinUi.Field(entry, "Go") is not GameObject go || go == null) return;
         var button = go.GetComponent<Button>();
         if (button == null || !TryCallback(button, out var original)) return;
+        if (actionName == "Confirm") inboxConfirm = button; else inboxCancel = button;
         Bind(button, () =>
         {
             if ((bool)ui.Call("InboxPage", "PreviewOpen") || ui.Static("InboxPage", "_editing") is true
@@ -188,7 +202,7 @@ internal static class CareerClicks
 
     internal static bool Bind(Button button, Action action = null)
     {
-        if (button == null || !SkinClick(button)) return false;
+        if (button == null || !Unbound(button)) return false;
         if (action == null && !TryCallback(button, out action)) return false;
         var graphic = button.GetComponent<Graphic>();
         if (graphic != null)

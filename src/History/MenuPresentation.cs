@@ -6,7 +6,7 @@ using TMPro;
 using UnityEngine;
 namespace IamgriBetter.History;
 internal static class MenuPresentation {
-    private const string MenuTitle = "bONE Better 2.0";
+    private const string MenuTitle = "bONE Better " + BetterPlugin.ReleaseVersion;
     internal static ConfigEntry<bool> Supporters;
     static EmSkinUi ui;
     internal static void Initialize(ConfigFile config){
@@ -111,7 +111,7 @@ internal static class MenuPresentation {
         if (resolved != 0) __result = resolved;
     }
     static void Version(ref string __result){__result=Subtitle();}
-    private static string Subtitle() => "bONE Better 2.0 · iamgri mod "+ui.Static("MainMenuPage","Version");
+    private static string Subtitle() => MenuTitle + " · iamgri mod "+ui.Static("MainMenuPage","Version");
     static bool Thanks(GameObject ____thanks){
         if(Supporters.Value)return true;
         var thanks=____thanks;

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using System.Text.RegularExpressions;
 using HarmonyLib;
 using IamgriGrandSlam;
@@ -26,9 +27,42 @@ internal static class ContractTransferPeriod
     {
         ui = bridge;
         patches.Patch(AccessTools.Method(ui.Type("ContractPage"), "Build"),
-            postfix: new HarmonyMethod(typeof(ContractTransferPeriod), nameof(Built)));
+            postfix: new HarmonyMethod(typeof(ContractTransferPeriod), nameof(Built)),
+            transpiler: new HarmonyMethod(typeof(ContractTransferPeriod), nameof(MeasurePaper)));
         patches.Patch(AccessTools.Method(ui.Type("ContractPage"), "Sync"),
             postfix: new HarmonyMethod(typeof(ContractTransferPeriod), nameof(UpdateDate)));
+    }
+
+    private delegate bool RectIn(Transform source, Transform frame, out float x, out float y, out float w, out float h);
+    private static RectIn rectIn;
+
+    private static IEnumerable<CodeInstruction> MeasurePaper(IEnumerable<CodeInstruction> instructions)
+    {
+        var original = AccessTools.Method(ui.Type("UiKit"), "RectIn");
+        rectIn = original.CreateDelegate<RectIn>();
+        var replacement = AccessTools.Method(typeof(ContractTransferPeriod), nameof(PaperRect));
+        foreach (var instruction in instructions)
+        {
+            if (instruction.Calls(original)) instruction.operand = replacement;
+            yield return instruction;
+        }
+    }
+
+    private static bool PaperRect(Transform source, Transform frame, out float x, out float y, out float w, out float h)
+    {
+        if (!rectIn(source, frame, out x, out y, out w, out h)) return false;
+        if (source.name != "Container-A4" || w <= h) return true;
+        // Before the update the 800 x 1132 sheet was rendered at 77% scale.
+        // Leave the native signing surface to FitPad, which maps it to the card.
+        var bounds = frame.GetComponent<RectTransform>().rect;
+        float scale = Math.Min(1f, Math.Min((bounds.width - 80f) / 616f, (bounds.height - 150f) / 872f));
+        if (scale <= 0f) return true;
+        float width = 616f * scale, height = 872f * scale;
+        x += (w - width) / 2f;
+        y += (h - height) / 2f;
+        w = width;
+        h = height;
+        return true;
     }
 
     private static void Built()
