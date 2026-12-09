@@ -64,6 +64,7 @@ internal static class ProfileEnhancements
             AttachFeature("manager portrait",()=>SkinLayout.AttachPortrait(ui,patches));
             AttachFeature("scouting filter strip",()=>SkinLayout.AttachScouting(ui,patches));
             AttachFeature("career click routing",()=>CareerClicks.Attach(ui,patches));
+            AttachFeature("career control compatibility",()=>CareerControlCompatibility.Attach(ui,patches));
             AttachFeature("tournament tabs",()=>TournamentTabs.Attach(ui,patches));
             AttachFeature("bracket list recovery",()=>BracketListRecovery.Attach(ui,patches));
             AttachFeature("major playoffs",()=>MajorPlayoffIntegrity.Attach(ui,patches));
