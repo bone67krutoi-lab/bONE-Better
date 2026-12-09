@@ -7,7 +7,7 @@
 [Setup]
 AppId={{1DD5AD80-7B7B-4198-9562-C35471B252CB}
 AppName=bONE Better
-AppVersion=2.0.1
+AppVersion=2.0.2
 AppPublisher=bONE Better contributors
 DefaultDirName={code:FindGame}
 AppendDefaultDirName=no
@@ -27,7 +27,7 @@ MinVersion=10.0
 Compression=lzma2/fast
 SolidCompression=yes
 OutputDir={#OutputPath}
-OutputBaseFilename=bONE-Better-2.0.1-Setup
+OutputBaseFilename=bONE-Better-2.0.2-Setup
 UninstallFilesDir={app}\BepInEx\bONEBetterSetup
 UninstallDisplayName=bONE Better
 UninstallDisplayIcon={app}\BepInEx\bONEBetterSetup\bone-better.ico
@@ -44,7 +44,7 @@ Name: "russian"; MessagesFile: "compiler:Languages\Russian.isl"
 Name: "custom"; Description: "{cm:CustomInstall}"; Flags: iscustom
 
 [Components]
-Name: "bone"; Description: "bONE Better 2.0.1"; Types: custom; Flags: fixed
+Name: "bone"; Description: "bONE Better 2.0.2"; Types: custom; Flags: fixed
 Name: "modkit"; Description: "{cm:ModKitComponent}"; Types: custom
 Name: "iamgri"; Description: "{cm:IamgriComponent}"; Types: custom
 

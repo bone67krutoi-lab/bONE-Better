@@ -60,6 +60,9 @@ internal static class ProfileEnhancements
             AttachFeature("tournament stand-in menu",()=>TournamentStandInMenu.Attach(ui,patches));
             AttachFeature("tournament bulletins",()=>TournamentBulletins.Attach(ui,patches));
             AttachFeature("invitation current-year calendar",()=>InvitationCalendarRecovery.Attach(ui,patches));
+            AttachFeature("manager dialogs",()=>ManagerDialog.Attach(ui,patches));
+            AttachFeature("manager portrait",()=>SkinLayout.AttachPortrait(ui,patches));
+            AttachFeature("scouting filter strip",()=>SkinLayout.AttachScouting(ui,patches));
             AttachFeature("career click routing",()=>CareerClicks.Attach(ui,patches));
             AttachFeature("tournament tabs",()=>TournamentTabs.Attach(ui,patches));
             AttachFeature("bracket list recovery",()=>BracketListRecovery.Attach(ui,patches));
