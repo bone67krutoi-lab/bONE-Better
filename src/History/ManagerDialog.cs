@@ -32,6 +32,30 @@ internal static class ManagerDialog
             transpiler: new HarmonyMethod(typeof(ManagerDialog), nameof(ReplaceModal)));
         patches.Patch(AccessTools.Method(page, "Destroy"),
             prefix: new HarmonyMethod(typeof(ManagerDialog), nameof(PageClosed)));
+        patches.Patch(AccessTools.Method(ui.Type("MainMenuPage"), "DeleteModal"),
+            prefix: new HarmonyMethod(typeof(ManagerDialog), nameof(BeforeSlotDialog)),
+            postfix: new HarmonyMethod(typeof(ManagerDialog), nameof(AfterSlotDialog)));
+    }
+
+    private static void BeforeSlotDialog(GameObject ____modal, out bool __state) => __state = ____modal == null;
+
+    private static void AfterSlotDialog(bool __state, GameObject ____modal)
+    {
+        if (!__state || ____modal == null) return;
+        var path = ui.Static("MainMenuPage", "SlotPanel") + "/WarningContainer";
+        var host = ui.Call("MainMenuPage", "H", path) as Transform;
+        var popup = host?.GetComponent<WarningSlotPopup>();
+        if (popup == null) return;
+        // EMSkin's save-slot buttons still close over the removed native button getters.
+        SetAction("Box/Cancel", cancel);
+        SetAction("Box/Delete", confirm);
+
+        void SetAction(string control, Action<WarningSlotPopup> action)
+        {
+            var button = ____modal.transform.Find(control)?.GetComponent<UnityEngine.UI.Button>();
+            if (button != null)
+                ui.Call("UiClicks", "OnClick", button, (Action)(() => { if (popup != null && popup.isActiveAndEnabled) action(popup); }));
+        }
     }
 
     private static IEnumerable<CodeInstruction> ReplaceModal(IEnumerable<CodeInstruction> instructions)

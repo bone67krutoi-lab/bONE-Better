@@ -36,7 +36,7 @@ public abstract class Module
 [BepInDependency("local.iamgri.updatefeatures", BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class BetterPlugin : BasePlugin
 {
-    internal const string ReleaseVersion = "2.0.2";
+    internal const string ReleaseVersion = "2.0.3";
     internal static BetterPlugin Instance;
     private readonly Harmony bootstrap = new("local.iamgri.better.bootstrap");
     private static float next;
