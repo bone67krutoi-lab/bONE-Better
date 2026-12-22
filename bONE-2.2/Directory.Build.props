@@ -1,0 +1,14 @@
+<Project>
+  <PropertyGroup>
+    <GameRoot>$(MSBuildThisFileDirectory)../bONE-3.0/ugui/.lab/BepInEx</GameRoot>
+    <TargetFramework>net6.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RestoreSources>$(MSBuildThisFileDirectory)</RestoreSources>
+    <NuGetAudit>false</NuGetAudit>
+    <Version>2.2.3</Version>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="$(GameRoot)/core/*.dll" Exclude="$(GameRoot)/core/dobby.dll" Private="false"/>
+    <Reference Include="$(GameRoot)/interop/EsportsManager.dll;$(GameRoot)/interop/Il2Cppmscorlib.dll;$(GameRoot)/interop/UnityEngine.CoreModule.dll;$(GameRoot)/interop/UnityEngine.ImageConversionModule.dll;$(GameRoot)/interop/UnityEngine.ScreenCaptureModule.dll;$(GameRoot)/interop/UnityEngine.AudioModule.dll;$(GameRoot)/interop/UnityEngine.UI.dll;$(GameRoot)/interop/Unity.TextMeshPro.dll;$(GameRoot)/interop/UnityEngine.VideoModule.dll;$(GameRoot)/interop/UnityEngine.UIModule.dll;$(GameRoot)/interop/UnityEngine.TextRenderingModule.dll" Private="false"/>
+  </ItemGroup>
+</Project>

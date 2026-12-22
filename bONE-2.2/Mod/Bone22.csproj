@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<ItemGroup>
+    <EmbeddedResource Include="Techno.png" LogicalName="Bone22.Techno.png" />
+    <EmbeddedResource Include="ClothScores.gz" LogicalName="Bone22.ClothScores" />
+    <EmbeddedResource Include="../Kits/*.png" LogicalName="%(Filename)%(Extension)" />
+    <Reference Include="$(GameRoot)/interop/UnityEngine.IMGUIModule.dll;$(GameRoot)/interop/UnityEngine.UIElementsModule.dll;$(GameRoot)/interop/UnityEngine.TextCoreFontEngineModule.dll;$(GameRoot)/interop/UnityEngine.TextCoreTextEngineModule.dll;$(GameRoot)/interop/UnityEngine.InputLegacyModule.dll;$(GameRoot)/interop/UnityEngine.AssetBundleModule.dll" Private="false"/>
+    <Compile Include="../Faceit/*.cs" />
+  </ItemGroup>
+</Project>
